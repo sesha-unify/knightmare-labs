@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knightmare Labs — Growth Engineering Lab</title>
+<meta name="description" content="Knightmare Labs is a growth engineering lab. We research, engineer, test and optimize custom marketing systems that help ambitious businesses grow with confidence.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressFill"></span></div>
+<div class="aurora-layer" aria-hidden="true"></div>
+<div class="blob-layer" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+</div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="scanline-overlay" aria-hidden="true"></div>
+<canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Knightmare Labs home">
+      <span class="brand-mark">
+        <span class="power-core-dot" aria-hidden="true"></span>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="knightChromeHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e8e4f5"><animate attributeName="stop-color" values="#e8e4f5;#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5" dur="8s" repeatCount="indefinite"/></stop>
+              <stop offset="50%" stop-color="#8b5cf6"><animate attributeName="stop-color" values="#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6" dur="8s" repeatCount="indefinite"/></stop>
+              <stop offset="100%" stop-color="#ff2ec4"><animate attributeName="stop-color" values="#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6;#ff2ec4" dur="8s" repeatCount="indefinite"/></stop>
+            </linearGradient>
+          </defs>
+          <path d="M6 21h12M7 21c-.4-3 .2-4.6 1.4-5.6C10 14 10 12.8 9 12c-1.3-1-1.6-2.3-.8-3.6C9 6.9 10.6 6 9.6 4.4 9.1 3.6 8 3.2 7.4 4c-.5.7-.1 1.4.5 1.6M17 21c.5-4-1-6-3-7.2-1.6-1-2-2-1.4-3.4.6-1.5 2.2-1.6 3-3 .6-1-.2-2.2-1.4-2-1 .2-1.2 1.3-.6 2" stroke="url(#knightChromeHeader)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-word">Knightmare<em>Labs</em></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#lab" class="glitch-hover" data-text="The Lab">The&nbsp;Lab</a>
+      <a href="#systems" class="glitch-hover" data-text="Systems">Systems</a>
+      <a href="#results" class="glitch-hover" data-text="Results">Results</a>
+      <a href="#notes" class="glitch-hover" data-text="Notes">Notes</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#contact">
+        <span>Book a Discovery Session</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-delay="0"><span class="dot-live"></span><span class="eyebrow-text">LAB_OS&nbsp;//&nbsp;SIGNAL&nbsp;LIVE&nbsp;98.4</span></p>
+        <h1 class="hero-title">
+          <span class="reveal glitch-hover" data-delay="1" data-text="Your business">Your business</span>
+          <span class="reveal glitch-hover" data-delay="2" data-text="enters the lab.">enters the lab.</span>
+          <span class="reveal italic glitch-hover" data-delay="3" data-text="It leaves built">It leaves built</span>
+          <span class="reveal italic glitch-hover" data-delay="3" data-text="for growth.">for growth.</span>
+        </h1>
+        <p class="hero-sub reveal" data-delay="4">Every breakthrough begins with an experiment. We become your growth engineering partner — researching, building, testing and optimizing custom marketing systems so your business scales with evidence, not guesswork.</p>
+        <div class="hero-cta reveal" data-delay="5">
+          <a class="btn btn-primary" href="#contact">
+            <span>Start an Experiment</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#lab">
+            <span>Explore the Lab</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Live lab metrics">
+        <span class="power-core panel-core-a" style="--core-color:var(--accent-magenta)" aria-hidden="true"></span>
+        <span class="power-core panel-core-b" style="--core-color:var(--accent-cyan)" aria-hidden="true"></span>
+        <div class="panel-head">
+          <span>SPECIMEN&nbsp;·&nbsp;GROWTH VELOCITY</span>
+          <span class="dot-live sm"></span>
+        </div>
+        <div class="panel-big">
+          <span class="panel-big-num" data-count="312" data-suffix="%">0%</span>
+          <svg class="sparkline" viewBox="0 0 160 46" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,40 20,36 40,38 60,28 80,30 100,18 120,20 140,8 160,4" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <ul class="panel-stats">
+          <li><span class="panel-stat-num" data-count="47">0</span><span>active experiments</span></li>
+          <li><span class="panel-stat-num" data-count="12">0</span><span>data pipelines</span></li>
+          <li><span class="panel-stat-num" data-count="99.7" data-decimal="1" data-suffix="%">0%</span><span>signal clarity</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== TRUSTED BY ===== -->
+  <section class="trusted">
+    <div class="wrap">
+      <p class="trusted-label">Trusted by ambitious businesses</p>
+      <div class="trusted-row">
+        <span>ACT Audio</span>
+        <span>Southwest&nbsp;Texas&nbsp;Pools</span>
+        <span>Orbit Forge</span>
+        <span>Apex Signal</span>
+        <span>Vertex North</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section services-section" id="lab">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="kicker">01 — Inside the Lab</p>
+        <h2 class="reveal-wipe" data-text="Connected growth systems, engineered around your business.">Connected growth systems, engineered around your business.</h2>
+        <p class="section-lede">Built around your goals, your customers, your industry and your market — not a template pulled off the shelf.</p>
+      </div>
+    </div>
+
+    <div class="showcase-wrap" id="showcaseWrap">
+      <div class="showcase-sticky">
+        <div class="showcase-track" id="showcaseTrack">
+          <article class="showcase-card" id="systems">
+            <span class="showcase-card-index">01</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="showcase-card-tag">Paid Search</span>
+            <h3>Google Ads Engineering</h3>
+            <p>Search intent mapping, conversion architecture and bidding systems engineered for measurable scale.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="showcase-card-index">02</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8v8M8 5v14M12 9v6M16 4v16M20 10v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="showcase-card-tag">Paid Social</span>
+            <h3>Meta Ads Engineering</h3>
+            <p>Creative testing frameworks, audience hypotheses and offer angles refined through controlled iteration.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="showcase-card-index">03</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 8h18" stroke="currentColor" stroke-width="1.4"/><path d="M6 6h.01M9 6h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+            <span class="showcase-card-tag">Conversion</span>
+            <h3>Web Experiences</h3>
+            <p>Premium conversion environments designed like software, measured like experiments, refined like products.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="showcase-card-index">04</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M20 20l-4.8-4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 10.5l2 2 3.5-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="showcase-card-tag">Organic</span>
+            <h3>SEO Systems</h3>
+            <p>Technical search architecture, content intelligence and compounding organic visibility systems.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="showcase-card-index">05</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M11 20V4M18 20v-7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2 20h20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="showcase-card-tag">Intelligence</span>
+            <h3>Analytics &amp; Tracking</h3>
+            <p>Clean events, attribution maps and dashboards that make the next growth decision obvious.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="showcase-card-index">06</span>
+            <div class="showcase-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="6" y="7" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M9 3.5v3.5M15 3.5v3.5M9 21v-2.5M15 21v-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.6" cy="12" r="1" fill="currentColor"/><circle cx="14.4" cy="12" r="1" fill="currentColor"/></svg></div>
+            <span class="showcase-card-tag">Automation</span>
+            <h3>AI Automation</h3>
+            <p>Operational workflows, research agents and automation systems that increase speed without losing control.</p>
+          </article>
+        </div>
+      </div>
+      <div class="showcase-progress" id="showcaseProgress" aria-hidden="true">
+        <span class="showcase-dot"></span><span class="showcase-dot"></span><span class="showcase-dot"></span><span class="showcase-dot"></span><span class="showcase-dot"></span><span class="showcase-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section class="section why">
+    <div class="wrap why-grid">
+      <div class="why-copy reveal-on-scroll">
+        <p class="kicker">02 — Why Knightmare Labs</p>
+        <h2 class="reveal-wipe" data-text="Effort was never the problem. Disconnected tactics were.">Effort was never the problem. Disconnected tactics were.</h2>
+        <p class="section-lede">Businesses rarely struggle because they lack effort — they struggle because disconnected tactics never become a system. We engineer marketing ecosystems where strategy, creative, technology, data and optimization work together toward one outcome: measurable growth.</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item reveal-on-scroll">
+          <span class="why-index">/01</span>
+          <div><h3>No templates.</h3>
+          <p>Every business has different customers, competitors, opportunities and constraints. A recycled strategy can't account for that complexity.</p></div>
+        </div>
+        <div class="why-item reveal-on-scroll">
+          <span class="why-index">/02</span>
+          <div><h3>Integrated systems.</h3>
+          <p>Growth improves when acquisition, conversion, intelligence, automation and customer experience operate as one engineered system.</p></div>
+        </div>
+        <div class="why-item reveal-on-scroll">
+          <span class="why-index">/03</span>
+          <div><h3>Continuous improvement.</h3>
+          <p>The system keeps learning. We research, engineer, test, optimize and refine around the signals your business produces over time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="section process">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="kicker">03 — The Experiment</p>
+        <h2 class="reveal-wipe" data-text="Your business enters a controlled system.">Your business enters a controlled system.</h2>
+        <p class="section-lede">Each signal is researched, tested, engineered and scaled — in that order, every time.</p>
+      </div>
+
+      <div class="timeline-wrap" id="timelineWrap">
+        <div class="timeline-playhead" id="timelinePlayhead" aria-hidden="true"></div>
+        <ol class="timeline" id="timeline">
+          <li class="timeline-item reveal-on-scroll">
+            <span class="timeline-node">01</span>
+            <div class="timeline-body"><h3>Research</h3><p>Map the market, audience signals and conversion constraints before the first test is built.</p></div>
+          </li>
+          <li class="timeline-item reveal-on-scroll">
+            <span class="timeline-node">02</span>
+            <div class="timeline-body"><h3>Experiment</h3><p>Turn hypotheses into controlled tests across ads, creative, landing pages and funnel events.</p></div>
+          </li>
+          <li class="timeline-item reveal-on-scroll">
+            <span class="timeline-node">03</span>
+            <div class="timeline-body"><h3>Engineer</h3><p>Build the technical systems, tracking architecture and conversion surfaces that support scale.</p></div>
+          </li>
+          <li class="timeline-item reveal-on-scroll">
+            <span class="timeline-node">04</span>
+            <div class="timeline-body"><h3>Analyze</h3><p>Separate noise from signal with dashboards, attribution checks and decision-grade reporting.</p></div>
+          </li>
+          <li class="timeline-item reveal-on-scroll">
+            <span class="timeline-node">05</span>
+            <div class="timeline-body"><h3>Scale</h3><p>Move winning systems into compounding growth loops without losing precision or control.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASE STUDIES ===== -->
+  <section class="section results" id="results">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="kicker">04 — Lab Results</p>
+        <h2 class="reveal-wipe" data-text="Every case study is a research record.">Every case study is a research record.</h2>
+        <p class="section-lede">Challenge, solution, measurable performance lift — logged like an experiment, not a highlight reel.</p>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card reveal-on-scroll">
+          <p class="case-tag">Record&nbsp;#014</p>
+          <h3>Demand Engine Rebuild</h3>
+          <p class="case-label">Challenge</p>
+          <p class="case-text">Fragmented paid acquisition with unclear attribution and inconsistent lead quality.</p>
+          <p class="case-label">Solution</p>
+          <p class="case-text">Rebuilt campaigns around intent tiers, conversion events and weekly experiment loops.</p>
+          <div class="case-result"><span class="case-delta">+184%</span><span>qualified pipeline</span></div>
+        </article>
+
+        <article class="case-card reveal-on-scroll">
+          <p class="case-tag">Record&nbsp;#027</p>
+          <h3>Search Visibility System</h3>
+          <p class="case-label">Challenge</p>
+          <p class="case-text">Technical SEO debt and disconnected content made organic growth unpredictable.</p>
+          <p class="case-label">Solution</p>
+          <p class="case-text">Engineered a search architecture with priority clusters, tracking and conversion-focused content paths.</p>
+          <div class="case-result"><span class="case-delta">+241%</span><span>organic revenue</span></div>
+        </article>
+
+        <article class="case-card reveal-on-scroll">
+          <p class="case-tag">Record&nbsp;#033</p>
+          <h3>Automation Lab Stack</h3>
+          <p class="case-label">Challenge</p>
+          <p class="case-text">Manual reporting and repetitive marketing operations slowed experiment velocity.</p>
+          <p class="case-label">Solution</p>
+          <p class="case-text">Built AI-assisted workflows, automated QA checks and live dashboards for faster decision cycles.</p>
+          <div class="case-result"><span class="case-delta">38h</span><span>saved per week</span></div>
+        </article>
+      </div>
+
+      <div class="signal-band reveal-on-scroll">
+        <p class="signal-lede">Results improve when every channel feeds the same research system.</p>
+        <div class="signal-stats">
+          <div><span class="panel-stat-num" data-count="12.8" data-decimal="1" data-suffix="M">0M</span><span>analyzed events</span></div>
+          <div><span class="panel-stat-num" data-count="312">0</span><span>experiments logged</span></div>
+          <div><span class="panel-stat-num" data-count="91" data-suffix="%">0%</span><span>faster decisions</span></div>
+          <div><span class="panel-stat-num" data-count="4.6" data-decimal="1" data-suffix="x">0x</span><span>signal density</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEARCH NOTES ===== -->
+  <section class="section notes" id="notes">
+    <div class="wrap">
+      <div class="section-head reveal-on-scroll">
+        <p class="kicker">05 — Research Notes</p>
+        <h2 class="reveal-wipe" data-text="Field notes from the lab.">Field notes from the lab.</h2>
+        <p class="section-lede">Experiments, systems and observations for modern growth teams.</p>
+      </div>
+
+      <div class="notes-grid">
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">Google Ads</p>
+          <h3>How to build experiment loops inside paid search accounts</h3>
+          <p>A practical lab note on structuring campaigns around hypotheses, signals and compounding learnings.</p>
+        </article>
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">SEO</p>
+          <h3>Search systems behave better when content is treated like infrastructure</h3>
+          <p>Why durable organic growth comes from architecture, measurement and refinement rather than content volume.</p>
+        </article>
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">AI</p>
+          <h3>AI automation should increase control, not remove it</h3>
+          <p>A framework for using AI agents to accelerate research, reporting and QA without creating opaque workflows.</p>
+        </article>
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">Meta Ads</p>
+          <h3>Creative testing needs a scientific method</h3>
+          <p>How to turn hooks, angles and offers into structured experiments that produce repeatable insight.</p>
+        </article>
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">Marketing Strategy</p>
+          <h3>The best growth plans are operating systems</h3>
+          <p>A strategic model for linking acquisition, conversion and retention into one measurable growth machine.</p>
+        </article>
+        <article class="note-card reveal-on-scroll">
+          <p class="note-tag">Automation</p>
+          <h3>Where automation belongs in a high-performance marketing lab</h3>
+          <p>What to automate, what to keep human, and how to design workflows that compound team velocity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHILOSOPHY ===== -->
+  <section class="section philosophy">
+    <div class="wrap philosophy-inner reveal-on-scroll">
+      <h2 class="reveal-wipe" data-text="Not a marketing agency. A growth engineering lab.">Not a marketing agency.<br><em>A growth engineering lab.</em></h2>
+      <p class="section-lede">Knightmare Labs combines research, creative systems, performance media, technical tracking and automation into one operating environment for growth. Every recommendation is a hypothesis. Every campaign is an experiment. Every insight becomes infrastructure.</p>
+      <ul class="tenets">
+        <li><span>01</span>Hypotheses before tactics</li>
+        <li><span>02</span>Measurement before scale</li>
+        <li><span>03</span>Systems before shortcuts</li>
+        <li><span>04</span>Signal before noise</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="section final-cta" id="contact">
+    <div class="wrap final-cta-inner reveal-on-scroll">
+      <p class="kicker">06 — Start Here</p>
+      <h2 class="reveal-wipe" data-text="Ready to engineer your next stage of growth?">Ready to engineer your next stage of growth?</h2>
+      <p class="section-lede">Let's build a growth system that's designed specifically for your business.</p>
+      <a class="btn btn-primary btn-lg" href="mailto:hello@knightmarelabs.com?subject=Discovery%20Session%20Request">
+        <span>Start Your Discovery Session</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top">
+        <span class="brand-mark sm">
+          <span class="power-core-dot" aria-hidden="true"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="knightChromeFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e8e4f5"><animate attributeName="stop-color" values="#e8e4f5;#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5" dur="8s" repeatCount="indefinite"/></stop>
+                <stop offset="50%" stop-color="#8b5cf6"><animate attributeName="stop-color" values="#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6" dur="8s" repeatCount="indefinite"/></stop>
+                <stop offset="100%" stop-color="#ff2ec4"><animate attributeName="stop-color" values="#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6;#ff2ec4" dur="8s" repeatCount="indefinite"/></stop>
+              </linearGradient>
+            </defs>
+            <path d="M6 21h12M7 21c-.4-3 .2-4.6 1.4-5.6C10 14 10 12.8 9 12c-1.3-1-1.6-2.3-.8-3.6C9 6.9 10.6 6 9.6 4.4 9.1 3.6 8 3.2 7.4 4c-.5.7-.1 1.4.5 1.6M17 21c.5-4-1-6-3-7.2-1.6-1-2-2-1.4-3.4.6-1.5 2.2-1.6 3-3 .6-1-.2-2.2-1.4-2-1 .2-1.2 1.3-.6 2" stroke="url(#knightChromeFooter)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Knightmare<em>Labs</em></span>
+      </a>
+      <p>Your business growth partner for custom-engineered growth systems.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">Navigation</p>
+      <a href="#lab">The Lab</a>
+      <a href="#systems">Growth Systems</a>
+      <a href="#results">Lab Results</a>
+      <a href="#notes">Research Notes</a>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">Resources</p>
+      <a href="#lab">Growth Intelligence</a>
+      <a href="#lab">The Experiment</a>
+      <a href="#systems">Business Growth Systems</a>
+      <a href="#contact">Discovery Session</a>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">Contact</p>
+      <a href="mailto:hello@knightmarelabs.com">hello@knightmarelabs.com</a>
+      <span class="footer-static">Mon–Fri · 9:00–18:00</span>
+      <span class="footer-static">Response within one business day</span>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> Knightmare Labs. Engineered for growth.</p>
+    <p class="lab-status"><span class="dot-live sm"></span>LAB STATUS: ACCEPTING DISCOVERY SESSIONS</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
