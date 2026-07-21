@@ -428,6 +428,23 @@ svg{display:block;}
     radial-gradient(500px circle at calc(var(--mx,50%) + 12%) calc(var(--my,15%) + 10%), rgba(255,46,196,0.14), transparent 60%);
   pointer-events:none;z-index:0;
 }
+.hero-knight-glow{
+  position:absolute;top:50%;right:-8%;z-index:0;
+  width:640px;height:640px;transform:translateY(-50%);
+  opacity:.5;pointer-events:none;
+  filter:drop-shadow(0 0 70px rgba(139,92,246,.45)) drop-shadow(0 0 140px rgba(255,46,196,.22));
+  animation:knightFloat 7s ease-in-out infinite alternate;
+}
+.hero-knight-glow svg{width:100%;height:100%;}
+@keyframes knightFloat{
+  from{transform:translateY(calc(-50% - 12px)) rotate(-1.4deg);}
+  to{transform:translateY(calc(-50% + 12px)) rotate(1.4deg);}
+}
+@media (max-width:1200px){.hero-knight-glow{width:520px;height:520px;right:-12%;opacity:.4;}}
+@media (max-width:1024px){.hero-knight-glow{width:400px;height:400px;right:-16%;opacity:.3;}}
+@media (max-width:760px){.hero-knight-glow{display:none;}}
+@media (prefers-reduced-motion:reduce){.hero-knight-glow{animation:none;}}
+
 .hero-inner{
   position:relative;z-index:1;
   display:grid;grid-template-columns:1.25fr 0.85fr;gap:64px;align-items:end;
@@ -451,6 +468,11 @@ svg{display:block;}
 .hero-title .italic{font-style:italic;font-weight:500;}
 .hero-sub{
   color:var(--text-mid);font-size:18px;max-width:46ch;margin-top:26px;
+}
+.hero-sass{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;
+  color:var(--accent-cyan);text-shadow:0 0 14px rgba(33,230,255,.4);
+  margin-top:18px;
 }
 .hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
 
@@ -780,6 +802,10 @@ svg{display:block;}
 .final-cta-inner{text-align:center;max-width:640px;}
 .final-cta .section-lede{margin:18px auto 38px;}
 .final-cta h2{font-size:clamp(30px,4.4vw,46px);}
+.cta-sass{
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.03em;
+  color:var(--text-dim);margin:-24px auto 30px;
+}
 
 /* ============ FOOTER ============ */
 .site-footer{border-top:1px solid var(--line-soft);padding:72px 0 0;position:relative;z-index:1;}
@@ -807,6 +833,7 @@ svg{display:block;}
 .reveal[data-delay="3"]{animation-delay:.38s;}
 .reveal[data-delay="4"]{animation-delay:.49s;}
 .reveal[data-delay="5"]{animation-delay:.6s;}
+.reveal[data-delay="6"]{animation-delay:.71s;}
 @keyframes revealUp{to{opacity:1;transform:translateY(0);filter:blur(0);}}
 
 .reveal-on-scroll{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);}
