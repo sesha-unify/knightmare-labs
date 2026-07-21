@@ -10,18 +10,26 @@
   /* ---- mobile nav toggle ---- */
   const navToggle = document.getElementById("navToggle");
   const mainNav = document.getElementById("main-nav");
-  navToggle.addEventListener("click", () => {
-    const open = mainNav.classList.toggle("open");
+  navToggle.setAttribute("aria-controls", "main-nav");
+  function setNavOpen(open) {
+    mainNav.classList.toggle("open", open);
     navToggle.classList.toggle("open", open);
     navToggle.setAttribute("aria-expanded", String(open));
-  });
+    // closed nav must leave the tab order / AT tree, not just fade out visually —
+    // pointer-events:none alone still lets keyboard focus land on invisible links
+    mainNav.toggleAttribute("inert", !open);
+  }
+  setNavOpen(false);
+  navToggle.addEventListener("click", () => setNavOpen(!mainNav.classList.contains("open")));
   mainNav.querySelectorAll("a").forEach(a =>
-    a.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      navToggle.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    })
+    a.addEventListener("click", () => setNavOpen(false))
   );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mainNav.classList.contains("open")) {
+      setNavOpen(false);
+      navToggle.focus();
+    }
+  });
 
   /* ---- scroll reveal for sections/cards/headings ---- */
   /* .reveal-wipe is intentionally not observed directly: a fully clip-path-hidden
@@ -49,6 +57,10 @@
     const target = parseFloat(el.getAttribute("data-count"));
     const decimals = parseInt(el.getAttribute("data-decimal") || "0", 10);
     const suffix = el.getAttribute("data-suffix") || "";
+    if (reduceMotion) {
+      el.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
     const duration = 1400;
     const start = performance.now();
 
@@ -88,7 +100,7 @@
       const y = ((e.clientY - rect.top) / rect.height) * 100;
       hero.style.setProperty("--mx", x + "%");
       hero.style.setProperty("--my", y + "%");
-    });
+    }, { passive: true });
   }
 
   /* ---- hero panel entrance (transition-based so JS parallax can take over cleanly) ---- */
@@ -134,15 +146,20 @@
         card.style.setProperty("--rx", (cx * 7).toFixed(2) + "deg");
         card.style.setProperty("--ry", (-cy * 7).toFixed(2) + "deg");
       }
-    });
+    }, { passive: true });
   }
 
   /* ---- magnetic buttons (desktop only): pull toward the cursor near the button ---- */
+  /* single delegated listener (mirrors the card-tilt pattern above) instead of one
+     document-level listener per button, so adding buttons doesn't add global listeners */
   if (canHover && !reduceMotion) {
-    document.querySelectorAll(".btn-primary, .btn-ghost").forEach((btn) => {
-      const radius = 70;
+    const magneticBtns = Array.from(document.querySelectorAll(".btn-primary, .btn-ghost"));
+    const radius = 70;
+    magneticBtns.forEach((btn) => {
       btn.style.transition = "transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background .25s ease, border-color .18s ease";
-      document.addEventListener("pointermove", (e) => {
+    });
+    document.addEventListener("pointermove", (e) => {
+      magneticBtns.forEach((btn) => {
         const rect = btn.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -157,8 +174,10 @@
           btn.style.transform = "";
         }
       });
-      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
-    });
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => {
+      magneticBtns.forEach((btn) => { btn.style.transform = ""; });
+    }, { passive: true });
   }
 
   /* ---- sparkle burst on interaction ---- */
@@ -193,13 +212,38 @@
   const showcaseWrap = document.getElementById("showcaseWrap");
   const showcaseTrack = document.getElementById("showcaseTrack");
   const showcaseSticky = showcaseWrap ? showcaseWrap.querySelector(".showcase-sticky") : null;
-  const showcaseDots = showcaseWrap ? Array.from(showcaseWrap.querySelectorAll(".showcase-dot")) : [];
-  const pinEnabled = canHover && !reduceMotion && showcaseWrap;
-  if (pinEnabled) showcaseWrap.classList.add("pin-mode");
+  const showcaseProgress = document.getElementById("showcaseProgress");
+  // generate one dot per actual card instead of trusting a hand-typed count in the HTML,
+  // so the two can never drift apart if cards are added/removed later
+  let showcaseDots = [];
+  if (showcaseProgress && showcaseTrack) {
+    showcaseProgress.innerHTML = "";
+    showcaseDots = Array.from(showcaseTrack.children).map(() => {
+      const dot = document.createElement("span");
+      dot.className = "showcase-dot";
+      showcaseProgress.appendChild(dot);
+      return dot;
+    });
+  }
+
+  // pin-mode depends on viewport width, not just input capability — a hover-capable
+  // window narrower than the desktop layout would otherwise get a 100vh sticky box
+  // wrapped around a much shorter card row, leaving large dead space above/below
+  let pinEnabled = false;
+  function refreshPinMode() {
+    if (!showcaseWrap) return;
+    const enabled = canHover && !reduceMotion && window.innerWidth > 1024;
+    if (enabled === pinEnabled) return;
+    pinEnabled = enabled;
+    showcaseWrap.classList.toggle("pin-mode", pinEnabled);
+    if (!pinEnabled) showcaseTrack.style.transform = "";
+  }
+  refreshPinMode();
 
   function updateShowcase() {
     if (!pinEnabled || !showcaseWrap.classList.contains("pin-mode")) return;
     const rect = showcaseWrap.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     const runway = rect.height - window.innerHeight;
     if (runway <= 0) return;
     const progress = clamp(-rect.top / runway, 0, 1);
@@ -217,8 +261,9 @@
   const timelinePlayhead = document.getElementById("timelinePlayhead");
 
   function updateTimelineScrub() {
-    if (!timelineWrap || reduceMotion) return;
+    if (!timelineWrap || !timelineEl || !timelinePlayhead || reduceMotion) return;
     const rect = timelineWrap.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     const vh = window.innerHeight;
     const startY = vh * 0.85;
     const endY = vh * 0.3;
@@ -234,6 +279,7 @@
 
   function updateHeroParallax() {
     if (reduceMotion) return;
+    if (hero.getBoundingClientRect().bottom < 0) return;
     const progress = clamp(window.scrollY / (hero.offsetHeight * 0.9), 0, 1);
     heroCopy.style.transform = `translateY(${progress * 36}px)`;
     heroCopy.style.opacity = String(1 - progress * 0.85);
@@ -263,16 +309,24 @@
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      updateProgressBar();
-      updateHeaderState();
-      updateHeroParallax();
-      updateShowcase();
-      updateTimelineScrub();
-      ticking = false;
+      // try/finally: one function throwing (e.g. after a future markup edit drops an id)
+      // must never permanently wedge `ticking` and freeze every scroll-driven effect
+      try {
+        updateProgressBar();
+        updateHeaderState();
+        updateHeroParallax();
+        updateShowcase();
+        updateTimelineScrub();
+        // pause the always-on blurred background loops once they're well out of view —
+        // they're purely ambient atmosphere near the top of the page
+        document.body.classList.toggle("deep-scroll", window.scrollY > window.innerHeight * 2.2);
+      } finally {
+        ticking = false;
+      }
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("resize", () => { refreshPinMode(); onScroll(); }, { passive: true });
   onScroll();
 
   /* ---- ambient particle field + glowing cursor trail (desktop, skipped under reduced motion / small screens) ---- */
@@ -293,39 +347,49 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    let canvasResizeQueued = false;
+    window.addEventListener("resize", () => {
+      if (canvasResizeQueued) return;
+      canvasResizeQueued = true;
+      requestAnimationFrame(() => { resizeCanvas(); canvasResizeQueued = false; });
+    }, { passive: true });
 
     const PARTICLE_COLORS = ["139,92,246", "255,46,196", "33,230,255", "255,176,32"];
     const particles = Array.from({ length: 42 }, spawnParticle);
     function spawnParticle() {
+      const color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
       return {
         x: Math.random() * vw,
         y: Math.random() * vh,
         r: 0.8 + Math.random() * 1.8,
         vx: (Math.random() - 0.5) * 0.12,
         vy: -0.05 - Math.random() * 0.14,
-        color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
+        // color+alpha never change after spawn — precompute the CSS color string once
+        // instead of rebuilding a template literal for every particle on every frame
+        rgb: `rgb(${color})`,
         alpha: 0.22 + Math.random() * 0.32,
       };
     }
 
     const trail = [];
+    let trailSeq = 0;
     if (canHover) {
       window.addEventListener("pointermove", (e) => {
-        trail.push({ x: e.clientX, y: e.clientY, life: 1 });
+        // hue assigned once per point at creation (not derived from its shifting array
+        // index at draw time), so a given trail dot's color no longer flickers as the
+        // array shifts underneath it
+        trailSeq++;
+        const rgb = trailSeq % 2 === 0 ? "rgb(139,92,246)" : "rgb(33,230,255)";
+        trail.push({ x: e.clientX, y: e.clientY, life: 1, rgb });
         if (trail.length > 24) trail.shift();
       }, { passive: true });
     }
 
-    let canvasVisible = true;
-    new IntersectionObserver(
-      (entries) => { canvasVisible = entries[0].isIntersecting; },
-      { threshold: 0 }
-    ).observe(document.body);
-
     function drawFrame() {
       requestAnimationFrame(drawFrame);
-      if (!canvasVisible || document.hidden) return;
+      // document.body always overlaps the fixed full-viewport canvas whenever the tab is
+      // open, so an IntersectionObserver on it never meaningfully differs from document.hidden
+      if (document.hidden) return;
       ctx.clearRect(0, 0, vw, vh);
 
       particles.forEach((p) => {
@@ -334,10 +398,11 @@
         if (p.y < -10) { p.y = vh + 10; p.x = Math.random() * vw; }
         if (p.x < -10) p.x = vw + 10;
         if (p.x > vw + 10) p.x = -10;
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
-        ctx.shadowColor = `rgba(${p.color},0.8)`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.rgb;
+        ctx.shadowColor = p.rgb;
         ctx.shadowBlur = 6;
+        ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       });
@@ -346,15 +411,16 @@
         const t = trail[i];
         t.life -= 0.045;
         if (t.life <= 0) { trail.splice(i, 1); continue; }
-        const hue = i % 2 === 0 ? "139,92,246" : "33,230,255";
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${hue},${t.life * 0.5})`;
-        ctx.shadowColor = `rgba(${hue},0.8)`;
+        ctx.globalAlpha = t.life * 0.5;
+        ctx.fillStyle = t.rgb;
+        ctx.shadowColor = t.rgb;
         ctx.shadowBlur = 8;
+        ctx.beginPath();
         ctx.arc(t.x, t.y, 3 * t.life + 1, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
     }
     requestAnimationFrame(drawFrame);
   }

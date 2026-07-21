@@ -25,7 +25,7 @@
 
   --text-hi:#f6f1ff;
   --text-mid:#b3a3d6;
-  --text-dim:#6f6390;
+  --text-dim:#8578a3; /* ~5:1 against --bg-base — was #6f6390 (~3.7:1, fails WCAG AA for text) */
 
   --shadow-ambient:rgba(0,0,0,0.55);
   --shadow-contact:rgba(0,0,0,0.65);
@@ -174,6 +174,10 @@ svg{display:block;}
   .blob{filter:blur(36px);}
   .fx-canvas{display:none;} /* perf: skip particle canvas on small/likely low-power devices */
 }
+/* toggled by script.js once scrolled ~2 viewport-heights past the top — these layers
+   are purely ambient atmosphere near the hero and cost a continuous repaint+reblur
+   of large blurred surfaces forever otherwise */
+.deep-scroll .aurora-layer,.deep-scroll .blob{animation-play-state:paused;}
 
 /* ---------- kicker / eyebrow / mono labels ---------- */
 .kicker,.eyebrow,.panel-head,.trusted-label,.case-tag,.case-label,.note-tag,.footer-heading,.footer-static,.lab-status{
@@ -204,22 +208,27 @@ svg{display:block;}
    and a second `animation` shorthand on the same element would silently replace
    (not combine with) .reveal's entrance animation, per CSS cascade/specificity
    rules, leaving the line permanently invisible (opacity stuck at 0). */
-.grad-text,.eyebrow-text,.panel-big-num,.case-delta,.reveal-wipe{
+.eyebrow-text,.panel-big-num,.case-delta,.reveal-wipe{
+  /* fallback color declared first, hidden via -webkit-text-fill-color rather than
+     color:transparent — forced-colors/high-contrast mode overrides the former and
+     keeps this readable, but would leave color:transparent genuinely invisible */
+  color:var(--text-hi);
   background:linear-gradient(100deg, var(--text-hi) 0%, var(--accent-violet) 30%, var(--accent-magenta) 55%, var(--accent-cyan) 78%, var(--text-hi) 100%);
   background-size:280% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   animation:gradPan 11s linear infinite;
 }
 .hero-title .italic{
+  color:var(--text-hi);
   background:linear-gradient(100deg, var(--accent-violet) 0%, var(--accent-magenta) 50%, var(--accent-cyan) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 @keyframes gradPan{
   0%{background-position:0% 50%;}
   100%{background-position:280% 50%;}
 }
 @media (prefers-reduced-motion:reduce){
-  .grad-text,.eyebrow-text,.panel-big-num,.case-delta,.reveal-wipe{animation:none;background-position:0% 50%;}
+  .eyebrow-text,.panel-big-num,.case-delta,.reveal-wipe{animation:none;background-position:0% 50%;}
 }
 
 /* ---------- live dot (reserved: legacy phosphor green = "LIVE") ---------- */
@@ -606,6 +615,10 @@ svg{display:block;}
 .showcase-dot.active{background:var(--accent-magenta);transform:scale(1.5);box-shadow:0 0 10px var(--accent-magenta);}
 
 /* pin-mode: JS-enabled cinematic horizontal scroll on capable desktops */
+/* 320vh is hand-tuned scroll-runway pacing for the current 6 showcase cards — the
+   horizontal travel distance itself is computed dynamically in script.js from the
+   track's actual scrollWidth, but this wrapper height is not; re-tune it if the
+   card count changes materially, or the scroll will feel too fast/too slow */
 .showcase-wrap.pin-mode{height:320vh;}
 .showcase-wrap.pin-mode .showcase-sticky{position:sticky;top:0;height:100vh;overflow:hidden;}
 .showcase-wrap.pin-mode .showcase-track{
@@ -872,7 +885,7 @@ svg{display:block;}
   .reveal,.reveal-on-scroll,.timeline-item,.reveal-wipe{animation:none !important;transition:none !important;opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}
   .reveal-wipe::before,.reveal-wipe::after{display:none;}
   .dot-live{animation:none;}
-  .btn-primary::after{display:none;}
+  /* .btn-primary::after already handled by the reduced-motion block near .btn (line ~425) */
 }
 
 /* ============ RESPONSIVE ============ */
@@ -890,8 +903,10 @@ svg{display:block;}
 @media (max-width:920px){
   .main-nav{
     position:fixed;top:76px;left:0;right:0;height:calc(100vh - 76px);height:calc(100dvh - 76px);z-index:40;
-    background:linear-gradient(180deg, rgba(21,10,40,0.96), rgba(8,4,15,0.98));
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    /* near-opaque + heavier blur than the header itself: at 0.96-0.98 alone, scrolled
+       content behind the panel was still faintly legible ("ghosting") through the blur */
+    background:linear-gradient(180deg, rgba(21,10,40,0.99), rgba(8,4,15,0.995));
+    backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);
     flex-direction:column;gap:0;padding:10px 28px 30px;
     overflow-y:auto;
     transform:translateY(-8px);opacity:0;pointer-events:none;
@@ -918,4 +933,8 @@ svg{display:block;}
   .trusted-row{gap:22px 28px;}
   .showcase-card{flex-basis:82vw;padding:26px 22px;}
   .showcase-card,.case-card,.note-card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);} /* lighter blur on mobile GPUs */
+  /* same mobile-GPU reasoning as above, extended to the two backdrop-filter surfaces
+     that were missed: the sticky header (repaints on every scroll frame) and hero panel */
+  .site-header,.site-header.scrolled{backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);}
+  .hero-panel{backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);}
 }
