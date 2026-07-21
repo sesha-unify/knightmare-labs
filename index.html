@@ -7,8 +7,11 @@
 <meta name="description" content="Knightmare Labs is a growth engineering lab — we research, build, test and optimize custom marketing systems for measurable growth.">
 <link rel="canonical" href="https://www.knightmarelabs.com/">
 <meta name="theme-color" content="#150a28">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/manifest.json">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Knightmare Labs">
@@ -33,6 +36,7 @@
   "alternateName": "Knightmare Labs — Growth Engineering Lab",
   "description": "Knightmare Labs is a growth engineering lab. We research, engineer, test and optimize custom marketing systems that help ambitious businesses grow with confidence.",
   "url": "https://www.knightmarelabs.com/",
+  "logo": "https://www.knightmarelabs.com/assets/icon-512.png",
   "email": "hello@knightmarelabs.com",
   "slogan": "Not a marketing agency. A growth engineering lab.",
   "areaServed": "Worldwide"
@@ -64,16 +68,7 @@
       <span class="brand-mark">
         <span class="power-core-dot" aria-hidden="true"></span>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="knightChromeHeader" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#e8e4f5"><animate attributeName="stop-color" values="#e8e4f5;#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5" dur="8s" repeatCount="indefinite"/></stop>
-              <stop offset="50%" stop-color="#8b5cf6"><animate attributeName="stop-color" values="#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6" dur="8s" repeatCount="indefinite"/></stop>
-              <stop offset="100%" stop-color="#ff2ec4"><animate attributeName="stop-color" values="#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6;#ff2ec4" dur="8s" repeatCount="indefinite"/></stop>
-            </linearGradient>
-          </defs>
-          <path d="M6 21h12M7 21c-.4-3 .2-4.6 1.4-5.6C10 14 10 12.8 9 12c-1.3-1-1.6-2.3-.8-3.6C9 6.9 10.6 6 9.6 4.4 9.1 3.6 8 3.2 7.4 4c-.5.7-.1 1.4.5 1.6M17 21c.5-4-1-6-3-7.2-1.6-1-2-2-1.4-3.4.6-1.5 2.2-1.6 3-3 .6-1-.2-2.2-1.4-2-1 .2-1.2 1.3-.6 2" stroke="url(#knightChromeHeader)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img class="brand-mark-img" src="assets/icon-192.png" width="24" height="24" alt="" aria-hidden="true">
       </span>
       <span class="brand-word">Knightmare<em>Labs</em></span>
     </a>
@@ -102,16 +97,10 @@
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
     <div class="hero-knight-glow" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <defs>
-          <linearGradient id="knightChromeHero" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e8e4f5"><animate attributeName="stop-color" values="#e8e4f5;#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5" dur="8s" repeatCount="indefinite"/></stop>
-            <stop offset="50%" stop-color="#8b5cf6"><animate attributeName="stop-color" values="#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6" dur="8s" repeatCount="indefinite"/></stop>
-            <stop offset="100%" stop-color="#ff2ec4"><animate attributeName="stop-color" values="#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6;#ff2ec4" dur="8s" repeatCount="indefinite"/></stop>
-          </linearGradient>
-        </defs>
-        <path d="M6 21h12M7 21c-.4-3 .2-4.6 1.4-5.6C10 14 10 12.8 9 12c-1.3-1-1.6-2.3-.8-3.6C9 6.9 10.6 6 9.6 4.4 9.1 3.6 8 3.2 7.4 4c-.5.7-.1 1.4.5 1.6M17 21c.5-4-1-6-3-7.2-1.6-1-2-2-1.4-3.4.6-1.5 2.2-1.6 3-3 .6-1-.2-2.2-1.4-2-1 .2-1.2 1.3-.6 2" stroke="url(#knightChromeHero)" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <picture>
+        <source srcset="assets/hero-knight.webp" type="image/webp">
+        <img src="assets/hero-knight.png" alt="" width="620" height="541">
+      </picture>
     </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
@@ -437,16 +426,7 @@
       <a class="brand" href="#top">
         <span class="brand-mark sm">
           <span class="power-core-dot" aria-hidden="true"></span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="knightChromeFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e8e4f5"><animate attributeName="stop-color" values="#e8e4f5;#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5" dur="8s" repeatCount="indefinite"/></stop>
-                <stop offset="50%" stop-color="#8b5cf6"><animate attributeName="stop-color" values="#8b5cf6;#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6" dur="8s" repeatCount="indefinite"/></stop>
-                <stop offset="100%" stop-color="#ff2ec4"><animate attributeName="stop-color" values="#ff2ec4;#21e6ff;#e8e4f5;#8b5cf6;#ff2ec4" dur="8s" repeatCount="indefinite"/></stop>
-              </linearGradient>
-            </defs>
-            <path d="M6 21h12M7 21c-.4-3 .2-4.6 1.4-5.6C10 14 10 12.8 9 12c-1.3-1-1.6-2.3-.8-3.6C9 6.9 10.6 6 9.6 4.4 9.1 3.6 8 3.2 7.4 4c-.5.7-.1 1.4.5 1.6M17 21c.5-4-1-6-3-7.2-1.6-1-2-2-1.4-3.4.6-1.5 2.2-1.6 3-3 .6-1-.2-2.2-1.4-2-1 .2-1.2 1.3-.6 2" stroke="url(#knightChromeFooter)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <img class="brand-mark-img" src="assets/icon-192.png" width="18" height="18" alt="" aria-hidden="true">
         </span>
         <span class="brand-word">Knightmare<em>Labs</em></span>
       </a>
