@@ -7,6 +7,89 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ---- boot sequence: brief "lab" intro, once per session, reduced-motion safe ---- */
+  (function bootSequence() {
+    const boot = document.getElementById("bootSequence");
+    if (!boot) return;
+    const alreadyBooted = (() => { try { return sessionStorage.getItem("km-booted"); } catch (e) { return null; } })();
+    if (reduceMotion || alreadyBooted) return; // leave display:none — content underneath is already visible
+    try { sessionStorage.setItem("km-booted", "1"); } catch (e) { /* private browsing etc. */ }
+
+    boot.classList.add("active");
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const statusEl = document.getElementById("bootStatus");
+    const barFill = document.getElementById("bootBarFill");
+    const messages = ["INITIALIZING LAB_OS", "CALIBRATING SIGNAL", "SYSTEM READY"];
+    let msgIndex = 0;
+    const msgTimer = setInterval(() => {
+      msgIndex++;
+      if (msgIndex < messages.length) statusEl.textContent = messages[msgIndex];
+    }, 400);
+
+    let done = false;
+    const duration = 1100;
+    const start = performance.now();
+    function tick(now) {
+      if (done) return;
+      const progress = Math.min((now - start) / duration, 1);
+      barFill.style.width = (progress * 100) + "%";
+      if (progress < 1) requestAnimationFrame(tick);
+      else finish();
+    }
+    requestAnimationFrame(tick);
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearInterval(msgTimer);
+      boot.classList.add("done");
+      document.documentElement.style.overflow = prevOverflow;
+      setTimeout(() => { boot.style.display = "none"; }, 600);
+    }
+    // let anyone in a hurry skip straight to the site
+    boot.addEventListener("click", finish, { once: true });
+    window.addEventListener("keydown", finish, { once: true });
+  })();
+
+  /* ---- custom HUD cursor (desktop/hover-capable only) ---- */
+  if (canHover && !reduceMotion) {
+    const cursorEl = document.getElementById("customCursor");
+    if (cursorEl) {
+      document.body.classList.add("custom-cursor-active");
+      const dot = cursorEl.querySelector(".custom-cursor-dot");
+      const ring = cursorEl.querySelector(".custom-cursor-ring");
+      let targetX = window.innerWidth / 2, targetY = window.innerHeight / 2;
+      let ringX = targetX, ringY = targetY;
+      window.addEventListener("pointermove", (e) => {
+        targetX = e.clientX; targetY = e.clientY;
+        cursorEl.classList.add("is-visible");
+        cursorEl.classList.toggle("is-active", !!e.target.closest("a, button"));
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => cursorEl.classList.remove("is-visible"));
+      document.addEventListener("mouseenter", () => cursorEl.classList.add("is-visible"));
+      (function raf() {
+        dot.style.transform = `translate(${targetX}px, ${targetY}px)`;
+        ringX += (targetX - ringX) * 0.18;
+        ringY += (targetY - ringY) * 0.18;
+        ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+        requestAnimationFrame(raf);
+      })();
+    }
+  }
+
+  /* ---- ambient background parallax: blobs drift opposite the cursor for a subtle sense of depth ---- */
+  if (canHover && !reduceMotion) {
+    const blobLayer = document.querySelector(".blob-layer");
+    if (blobLayer) {
+      window.addEventListener("pointermove", (e) => {
+        const px = (e.clientX / window.innerWidth - 0.5) * 2;
+        const py = (e.clientY / window.innerHeight - 0.5) * 2;
+        blobLayer.style.transform = `translate(${(px * -14).toFixed(1)}px, ${(py * -14).toFixed(1)}px)`;
+      }, { passive: true });
+    }
+  }
+
   /* ---- mobile nav toggle ---- */
   const navToggle = document.getElementById("navToggle");
   const mainNav = document.getElementById("main-nav");

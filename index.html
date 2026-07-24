@@ -51,6 +51,21 @@
 </head>
 <body>
 
+<!-- Pure progressive enhancement: both start display:none in CSS and are only ever
+     activated by script.js, so a no-JS visitor never sees a stuck overlay or a
+     disabled system cursor with nothing standing in for it. -->
+<div class="boot-sequence" id="bootSequence" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-mark"><img src="assets/icon-192.png" alt="" width="56" height="56"></div>
+    <p class="boot-status" id="bootStatus">INITIALIZING LAB_OS</p>
+    <div class="boot-bar"><span id="bootBarFill"></span></div>
+  </div>
+</div>
+<div class="custom-cursor" id="customCursor" aria-hidden="true">
+  <span class="custom-cursor-ring"></span>
+  <span class="custom-cursor-dot"></span>
+</div>
+
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressFill"></span></div>
 <div class="aurora-layer" aria-hidden="true"></div>
 <div class="blob-layer" aria-hidden="true">
