@@ -429,6 +429,7 @@ svg{display:block;}
 .brand-word em{color:var(--text-mid);font-style:normal;}
 
 .main-nav{display:flex;gap:34px;}
+.main-nav .nav-cta{display:none;} /* mobile-drawer-only copy of the header CTA, see @media max-width:920px */
 .main-nav a{
   font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.07em;
   color:var(--text-mid);position:relative;padding:4px 0;transition:color .2s ease;
@@ -445,7 +446,7 @@ svg{display:block;}
 
 .nav-toggle{
   display:none;flex-direction:column;justify-content:center;gap:5px;
-  width:36px;height:36px;background:none;border:1px solid var(--glass-border);border-radius:8px;cursor:pointer;
+  width:44px;height:44px;background:none;border:1px solid var(--glass-border);border-radius:8px;cursor:pointer;
 }
 .nav-toggle span{display:block;width:16px;height:1.4px;background:var(--text-hi);margin:0 auto;transition:transform .2s ease, opacity .2s ease;}
 
@@ -532,9 +533,15 @@ svg{display:block;}
   from{transform:translateY(calc(-50% - 12px)) rotate(-1.4deg);}
   to{transform:translateY(calc(-50% + 12px)) rotate(1.4deg);}
 }
+/* right offset is % of viewport width but the image's own width is fixed, so on very
+   wide screens the % grows without bound and clips more and more of the image against
+   the section's overflow:hidden edge — cap it instead of letting it scale forever */
+@media (min-width:1600px){.hero-knight-glow{right:max(-8%, -130px);}}
 @media (max-width:1200px){.hero-knight-glow{width:520px;right:-12%;opacity:.7;}}
-@media (max-width:1024px){.hero-knight-glow{width:400px;right:-16%;opacity:.55;}}
-@media (max-width:760px){.hero-knight-glow{display:none;}}
+/* hidden at the same breakpoint hero-inner collapses to a single column (1024px) —
+   below that, the hero-copy text stacks on top of where this used to render and the
+   image was overlapping the paragraph/CTA row instead of sitting beside it */
+@media (max-width:1024px){.hero-knight-glow{display:none;}}
 @media (prefers-reduced-motion:reduce){.hero-knight-glow{animation:none;}}
 
 .hero-inner{
@@ -705,10 +712,18 @@ svg{display:block;}
 .showcase-wrap.pin-mode{height:320vh;}
 .showcase-wrap.pin-mode .showcase-sticky{position:sticky;top:0;height:100vh;overflow:hidden;}
 .showcase-wrap.pin-mode .showcase-track{
-  overflow:visible;scroll-snap-type:none;padding:8px max(28px,calc(50vw - 600px)) 0;will-change:transform;
+  overflow:visible;scroll-snap-type:none;
+  /* capped — uncapped this grows to 680px/side at 2560px width alone, leaving huge
+     empty gutters either side of the card row for most of the pin-scroll runway */
+  padding:8px min(320px, max(28px,calc(50vw - 600px))) 0;
+  will-change:transform;
 }
 .showcase-wrap.pin-mode .showcase-card{flex:0 0 min(400px,68vw);padding:40px 34px;}
 .showcase-wrap.pin-mode .showcase-progress{display:flex;position:absolute;bottom:64px;left:0;right:0;}
+/* the side-padding cap above means less horizontal travel is needed to reveal all
+   cards on very wide screens, so the fixed scroll runway (320vh, tuned for narrower
+   desktops) is shortened to match rather than forcing a long scroll for little payoff */
+@media (min-width:1800px){.showcase-wrap.pin-mode{height:230vh;}}
 @media (prefers-reduced-motion:reduce){.showcase-card,.showcase-card-icon{animation:none;}.showcase-card::after{animation:none;}}
 
 /* ---------- why ---------- */
@@ -1003,6 +1018,10 @@ svg{display:block;}
   }
   .main-nav.open{opacity:1;transform:translateY(0);pointer-events:auto;}
   .main-nav a{padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
+  /* dropdown top offset must track the header's own scrolled height (76px -> 64px),
+     or scrolling before opening the menu leaves a gap that shows page content through */
+  .site-header.scrolled .main-nav{top:64px;height:calc(100vh - 64px);height:calc(100dvh - 64px);}
+  .main-nav .nav-cta{display:flex;margin-top:18px;border-bottom:none;}
   .header-actions .btn-sm{display:none;}
   .nav-toggle{display:flex;}
   .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
@@ -1048,6 +1067,10 @@ svg{display:block;}
   display:flex;flex-direction:column;gap:4px;
   background:#000;border:1px solid #0f0;border-radius:4px;padding:6px;
 }
+/* the [hidden] attribute alone loses to the ID selector above (specificity 1,0,0 vs
+   the UA default [hidden]{display:none} at 0,1,0) — without this the panel showed
+   open by default, at one point overlapping the hero CTA at 1280x800 */
+#theme-dev-swatches[hidden]{display:none;}
 .theme-dev-swatch{
   display:flex;align-items:center;gap:8px;
   font-family:inherit;font-size:11px;color:#fff;
