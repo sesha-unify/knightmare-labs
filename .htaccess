@@ -1,0 +1,60 @@
+# Knightmare Labs — static-host config (Apache/LiteSpeed, e.g. Hostinger)
+# GitHub Pages ignores this file entirely (no Apache underneath it), so it's
+# safe to keep in the repo regardless of which host actually serves a given copy.
+
+# ---- HTTPS + canonical host ----
+# Force https:// and the www subdomain that CNAME/DNS is set up for, so the
+# same content is never served (and never indexed) under multiple URLs.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^knightmarelabs\.com$ [NC]
+RewriteRule ^ https://www.knightmarelabs.com%{REQUEST_URI} [L,R=301]
+
+# ---- custom error page ----
+ErrorDocument 404 /404.html
+
+# ---- charset ----
+AddDefaultCharset UTF-8
+
+# ---- compression ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/xml text/plain
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---- browser caching ----
+# Images/fonts/icons are genuinely static once uploaded, so they get a long cache.
+# styles.css/script.js are cached much more conservatively (no filename hashing/build
+# step here, so there's no other way to bust a stale cache) — this site is still under
+# active iteration and a returning visitor should see updates within the hour, not a year.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # basic hardening
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- disable directory listing ----
+Options -Indexes
