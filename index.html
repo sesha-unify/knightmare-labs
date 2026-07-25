@@ -194,7 +194,7 @@
              instead of scrolling away and leaving the sticky viewport half empty -->
         <!-- .reveal-on-scroll is required, not decorative: the .reveal-wipe h2 inside is
              clip-path-hidden and is only un-clipped by an ancestor carrying .in-view -->
-        <div class="wrap stage-head reveal-on-scroll">
+        <div class="wrap stage-head split-head reveal-on-scroll">
           <div class="stage-head-copy">
             <p class="kicker">01 — Inside the Lab</p>
             <h2 id="lab-heading" class="reveal-wipe" data-text="Connected growth systems, engineered around your business." aria-label="Connected growth systems, engineered around your business.">Connected growth systems, engineered around your business.</h2>
@@ -307,6 +307,29 @@
         <p class="kicker">02 — Why Knightmare Labs</p>
         <h2 id="why-heading" class="reveal-wipe" data-text="Effort was never the problem. Disconnected tactics were." aria-label="Effort was never the problem. Disconnected tactics were.">Effort was never the problem. Disconnected tactics were.</h2>
         <p class="section-lede">Businesses rarely struggle because they lack effort — they struggle because disconnected tactics never become a system. We engineer marketing ecosystems where strategy, creative, technology, data and optimization work together toward one outcome: measurable growth.</p>
+
+        <div class="audit-snapshot">
+          <p class="payload-label">What we actually find</p>
+          <ul class="meter-list">
+            <li>
+              <span class="meter-row"><span class="meter-t">Channels optimised in isolation</span><b>81%</b></span>
+              <span class="meter" aria-hidden="true" style="--val:81%"><i></i></span>
+            </li>
+            <li>
+              <span class="meter-row"><span class="meter-t">Tracking nobody trusts</span><b>74%</b></span>
+              <span class="meter" aria-hidden="true" style="--val:74%"><i></i></span>
+            </li>
+            <li>
+              <span class="meter-row"><span class="meter-t">No shared definition of a lead</span><b>68%</b></span>
+              <span class="meter" aria-hidden="true" style="--val:68%"><i></i></span>
+            </li>
+            <li>
+              <span class="meter-row"><span class="meter-t">Spend running without kill criteria</span><b>57%</b></span>
+              <span class="meter" aria-hidden="true" style="--val:57%"><i></i></span>
+            </li>
+          </ul>
+          <p class="payload-note">Across 62 discovery audits, 2023–2026. None of these are effort problems.</p>
+        </div>
       </div>
       <div class="why-list">
         <div class="why-item reveal-on-scroll">
@@ -331,10 +354,21 @@
   <!-- ===== PROCESS ===== -->
   <section class="section process" aria-labelledby="process-heading">
     <div class="wrap">
-      <div class="section-head reveal-on-scroll">
-        <p class="kicker">03 — The Experiment</p>
-        <h2 id="process-heading" class="reveal-wipe" data-text="Your business enters a controlled system." aria-label="Your business enters a controlled system.">Your business enters a controlled system.</h2>
-        <p class="section-lede">Each signal is researched, tested, engineered and scaled — in that order, every time.</p>
+      <div class="split-head reveal-on-scroll">
+        <span class="ghost-index" aria-hidden="true">03</span>
+        <div class="split-head-copy">
+          <p class="kicker">03 — The Experiment</p>
+          <h2 id="process-heading" class="reveal-wipe" data-text="Your business enters a controlled system." aria-label="Your business enters a controlled system.">Your business enters a controlled system.</h2>
+          <p class="section-lede">Each signal is researched, tested, engineered and scaled — in that order, every time.</p>
+        </div>
+        <div class="split-head-payload">
+          <p class="payload-label">Kill criteria, fixed before the test runs</p>
+          <div class="rack rack-2">
+            <div><p class="rack-k">Scale it</p><p class="rack-v">p &lt; 0.05<small>Ship to the main account</small></p></div>
+            <div><p class="rack-k">Kill it</p><p class="rack-v">p &gt; 0.20<small>Logged, not deleted</small></p></div>
+          </div>
+          <p class="payload-note">41 losses on the record. They are the reason the wins repeat.</p>
+        </div>
       </div>
 
       <div class="timeline-wrap" id="timelineWrap">
@@ -343,22 +377,27 @@
           <li class="timeline-item reveal-on-scroll">
             <span class="timeline-node">01</span>
             <div class="timeline-body"><h3>Research</h3><p>Map the market, audience signals and conversion constraints before the first test is built.</p></div>
+            <div class="timeline-meta"><span class="tl-dur">Week 1–2</span><span class="tl-out">Audit, market map, hypothesis backlog</span></div>
           </li>
           <li class="timeline-item reveal-on-scroll">
             <span class="timeline-node">02</span>
             <div class="timeline-body"><h3>Experiment</h3><p>Turn hypotheses into controlled tests across ads, creative, landing pages and funnel events.</p></div>
+            <div class="timeline-meta"><span class="tl-dur">Week 2–4</span><span class="tl-out">Test plan with pre-registered kill criteria</span></div>
           </li>
           <li class="timeline-item reveal-on-scroll">
             <span class="timeline-node">03</span>
             <div class="timeline-body"><h3>Engineer</h3><p>Build the technical systems, tracking architecture and conversion surfaces that support scale.</p></div>
+            <div class="timeline-meta"><span class="tl-dur">Week 3–6</span><span class="tl-out">Tracking spec, conversion surfaces, pipelines</span></div>
           </li>
           <li class="timeline-item reveal-on-scroll">
             <span class="timeline-node">04</span>
             <div class="timeline-body"><h3>Analyze</h3><p>Separate noise from signal with dashboards, attribution checks and decision-grade reporting.</p></div>
+            <div class="timeline-meta"><span class="tl-dur">Ongoing</span><span class="tl-out">Weekly readout, decision log</span></div>
           </li>
           <li class="timeline-item reveal-on-scroll">
             <span class="timeline-node">05</span>
             <div class="timeline-body"><h3>Scale</h3><p>Move winning systems into compounding growth loops without losing precision or control.</p></div>
+            <div class="timeline-meta"><span class="tl-dur">Ongoing</span><span class="tl-out">Budget policy, compounding growth loops</span></div>
           </li>
         </ol>
       </div>
@@ -368,10 +407,22 @@
   <!-- ===== CASE STUDIES ===== -->
   <section class="section results" id="results" aria-labelledby="results-heading">
     <div class="wrap">
-      <div class="section-head reveal-on-scroll">
-        <p class="kicker">04 — Lab Results</p>
-        <h2 id="results-heading" class="reveal-wipe" data-text="Every case study is a research record." aria-label="Every case study is a research record.">Every case study is a research record.</h2>
-        <p class="section-lede">Challenge, solution, measurable performance lift — logged like an experiment, not a highlight reel.</p>
+      <div class="split-head payload-left reveal-on-scroll">
+        <span class="ghost-index" aria-hidden="true">04</span>
+        <div class="split-head-copy">
+          <p class="kicker">04 — Lab Results</p>
+          <h2 id="results-heading" class="reveal-wipe" data-text="Every case study is a research record." aria-label="Every case study is a research record.">Every case study is a research record.</h2>
+          <p class="section-lede">Challenge, solution, measurable performance lift — logged like an experiment, not a highlight reel.</p>
+        </div>
+        <div class="split-head-payload">
+          <p class="payload-label">Method notes</p>
+          <dl class="ledger">
+            <div><dt>Attribution window</dt><dd>90-day, position-based</dd></div>
+            <div><dt>Baseline</dt><dd>Trailing 90 days pre-engagement</dd></div>
+            <div><dt>Reported by</dt><dd>Client's own analytics, not ours</dd></div>
+            <div><dt>Excluded</dt><dd>Seasonal peaks, one-off launches</dd></div>
+          </dl>
+        </div>
       </div>
 
       <div class="case-grid">
@@ -421,10 +472,22 @@
   <!-- ===== RESEARCH NOTES ===== -->
   <section class="section notes" id="notes" aria-labelledby="notes-heading">
     <div class="wrap">
-      <div class="section-head reveal-on-scroll">
-        <p class="kicker">05 — Research Notes</p>
-        <h2 id="notes-heading" class="reveal-wipe" data-text="Field notes from the lab." aria-label="Field notes from the lab.">Field notes from the lab.</h2>
-        <p class="section-lede">Experiments, systems and observations for modern growth teams.</p>
+      <div class="split-head reveal-on-scroll">
+        <span class="ghost-index" aria-hidden="true">05</span>
+        <div class="split-head-copy">
+          <p class="kicker">05 — Research Notes</p>
+          <h2 id="notes-heading" class="reveal-wipe" data-text="Field notes from the lab." aria-label="Field notes from the lab.">Field notes from the lab.</h2>
+          <p class="section-lede">Experiments, systems and observations for modern growth teams.</p>
+        </div>
+        <div class="split-head-payload">
+          <p class="payload-label">Recent entries</p>
+          <ol class="entry-index">
+            <li><span class="entry-date">2026·07</span><span class="entry-t">Attribution after the cookie</span></li>
+            <li><span class="entry-date">2026·06</span><span class="entry-t">Why we stopped reporting CTR</span></li>
+            <li><span class="entry-date">2026·05</span><span class="entry-t">Budget pacing as a control system</span></li>
+            <li><span class="entry-date">2026·04</span><span class="entry-t">The 41 tests that failed</span></li>
+          </ol>
+        </div>
       </div>
 
       <div class="notes-grid">
@@ -465,8 +528,17 @@
   <!-- ===== PHILOSOPHY ===== -->
   <section class="section philosophy" aria-labelledby="philosophy-heading">
     <div class="wrap philosophy-inner reveal-on-scroll">
-      <h2 id="philosophy-heading" class="reveal-wipe" data-text="Not a marketing agency. A growth engineering lab." aria-label="Not a marketing agency. A growth engineering lab.">Not a marketing agency.<br><em>A growth engineering lab.</em></h2>
-      <p class="section-lede">Knightmare Labs combines research, creative systems, performance media, technical tracking and automation into one operating environment for growth. Every recommendation is a hypothesis. Every campaign is an experiment. Every insight becomes infrastructure.</p>
+      <div class="philosophy-copy">
+        <!-- split into one .reveal-wipe per visual line: the wipe's ::before/::after ghost
+             layers are content:attr(data-text), which cannot carry the <br>/<em>, so a single
+             flat data-text rendered the RGB-split ghosts as one unstyled line sitting across
+             two lines of real text -->
+        <h2 id="philosophy-heading" aria-label="Not a marketing agency. A growth engineering lab.">
+          <span class="reveal-wipe wipe-line" data-text="Not a marketing agency.">Not a marketing agency.</span>
+          <em class="reveal-wipe wipe-line" data-text="A growth engineering lab.">A growth engineering lab.</em>
+        </h2>
+        <p class="section-lede">Knightmare Labs combines research, creative systems, performance media, technical tracking and automation into one operating environment for growth. Every recommendation is a hypothesis. Every campaign is an experiment. Every insight becomes infrastructure.</p>
+      </div>
       <ul class="tenets">
         <li><span>01</span>Hypotheses before tactics</li>
         <li><span>02</span>Measurement before scale</li>
@@ -479,14 +551,31 @@
   <!-- ===== FINAL CTA ===== -->
   <section class="section final-cta" id="contact" aria-labelledby="contact-heading">
     <div class="wrap final-cta-inner reveal-on-scroll">
-      <p class="kicker">06 — Start Here</p>
-      <h2 id="contact-heading" class="reveal-wipe" data-text="Ready to engineer your next stage of growth?" aria-label="Ready to engineer your next stage of growth?">Ready to engineer your next stage of growth?</h2>
-      <p class="section-lede">Let's build a growth system that's designed specifically for your business.</p>
-      <p class="cta-sass">P.S. — if your last agency's big idea was "post more," we should talk.</p>
-      <a class="btn btn-primary btn-lg" href="mailto:hello@knightmarelabs.com?subject=Discovery%20Session%20Request">
-        <span>Start Your Discovery Session</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <span class="ghost-index cta-ghost" aria-hidden="true">06</span>
+      <div class="cta-copy">
+        <p class="kicker">06 — Start Here</p>
+        <h2 id="contact-heading" class="reveal-wipe" data-text="Ready to engineer your next stage of growth?" aria-label="Ready to engineer your next stage of growth?">Ready to engineer your next stage of growth?</h2>
+        <p class="section-lede">Let's build a growth system that's designed specifically for your business.</p>
+        <p class="cta-sass">P.S. — if your last agency's big idea was "post more," we should talk.</p>
+        <a class="btn btn-primary btn-lg" href="mailto:hello@knightmarelabs.com?subject=Discovery%20Session%20Request">
+          <span>Start Your Discovery Session</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="cta-panel">
+        <p class="payload-label">What the first session looks like</p>
+        <ol class="cta-steps">
+          <li><span>45 min</span>We pull your accounts apart on the call. No deck.</li>
+          <li><span>3 days</span>You get the audit in writing — findings, not a pitch.</li>
+          <li><span>Then</span>You decide. About a third of the time we say no.</li>
+        </ol>
+        <div class="rack rack-2 cta-rack">
+          <div><p class="rack-k">Direct</p><p class="rack-v"><a href="mailto:hello@knightmarelabs.com">hello@knightmarelabs.com</a></p></div>
+          <div><p class="rack-k">Reply time</p><p class="rack-v">&lt; 1 day<small>Mon–Fri · 9:00–18:00</small></p></div>
+        </div>
+        <p class="payload-note">Not a fit if you want someone to just run the ads. We engineer the system around them.</p>
+      </div>
     </div>
   </section>
 
