@@ -510,6 +510,13 @@ svg{display:block;}
 .btn-ghost:active{transform:translateY(1px) scale(.98);}
 .btn-sm{padding:10px 16px;font-size:12px;}
 .btn-lg{padding:17px 30px;font-size:14px;}
+/* .btn sets white-space:nowrap, so at 360px the final-CTA button measured 341px wide
+   against a 304px content box and pushed the whole document into a 12px horizontal
+   scroll. Below 420px it is allowed to wrap and tighten instead. */
+.btn{max-width:100%;}
+@media (max-width:420px){
+  .btn-lg{padding:15px 20px;font-size:12.5px;white-space:normal;text-align:center;}
+}
 @media (prefers-reduced-motion:reduce){.btn{transition:background .25s ease, border-color .18s ease;}.btn-primary::after{display:none;}}
 
 /* ============ HERO ============ */
@@ -636,16 +643,88 @@ svg{display:block;}
 .section-head{margin-bottom:56px;}
 
 /* ---------- services showcase ---------- */
+/* The heading, card track and progress rail are all children of .showcase-sticky so
+   that in pin-mode they occupy the pinned viewport together as one composed "stage".
+   Previously only the track lived here — a ~300px card row vertically centred inside a
+   100vh sticky box, which left roughly half the viewport empty above and below it. */
 .services-section{padding-bottom:0;}
-.showcase-wrap{position:relative;margin-top:56px;}
-.showcase-sticky{display:flex;align-items:center;}
+.showcase-wrap{position:relative;margin-top:8px;}
+.showcase-sticky{
+  position:relative;
+  display:grid;align-content:center;
+}
+/* .stage-inner (not .showcase-sticky) carries the grid and the corner frame, so on very
+   tall windows the brackets hug the stage content and the surplus height reads as
+   deliberate letterboxing instead of the frame ballooning around a void */
+.stage-inner{
+  position:relative;width:100%;
+  display:grid;grid-template-rows:auto auto auto;
+  /* minmax(0,1fr) is load-bearing: without it the ~3000px-wide card track sizes the
+     implicit column, and the auto-margins on .stage-head/.stage-rail then centre them
+     inside THAT width, shoving the heading and rail far off to the right */
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(20px,3.4vh,40px);
+}
+.stage-inner > *{min-width:0;}
 .showcase-track{
   display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
-  padding:8px 28px 40px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:8px 28px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  align-items:stretch;
 }
+
+/* ---- stage head: two columns, so the heading no longer leaves the right side empty ---- */
+.stage-head{
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);
+  gap:clamp(24px,4vw,64px);align-items:end;
+}
+.stage-head-copy h2{
+  font-size:clamp(28px,3.5vw,44px);
+  /* deliberately wider than the global 16ch so the line breaks fill the column */
+  max-width:22ch;
+}
+.stage-head-meta{display:flex;flex-direction:column;gap:20px;}
+.stage-head-meta .section-lede{margin-top:0;max-width:44ch;}
+.stage-spec{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--glass-border);
+}
+.stage-spec div{padding:12px 14px 0 0;}
+.stage-spec dt{
+  font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.13em;
+  color:var(--text-dim);margin-bottom:5px;
+}
+.stage-spec dd{font-family:var(--font-display);font-size:20px;color:var(--text-hi);}
+
+/* ---- stage rail: anchors the bottom of the pinned viewport ---- */
+.stage-rail{
+  display:flex;align-items:center;gap:22px;
+  border-top:1px solid var(--glass-border);padding-top:16px;
+}
+/* .wrap's `margin:0 auto` would otherwise make these grid items shrink-to-fit and
+   centre at content width, so the rail's top border spanned only ~370px */
+.stage-head,.stage-rail{width:100%;}
+.rail-count{font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;color:var(--text-dim);}
+.rail-count b{color:var(--accent-magenta);font-weight:600;text-shadow:0 0 10px rgba(var(--accent-magenta-rgb),.45);}
+.rail-count i{font-style:normal;margin:0 4px;opacity:.5;}
+.rail-hint{
+  margin-left:auto;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:0.16em;color:var(--text-dim);
+}
+
+/* ---- corner brackets framing the stage ---- */
+.stage-frame{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.stage-frame .corner{
+  position:absolute;width:16px;height:16px;
+  border:1px solid rgba(var(--accent-line-rgb),.30);
+}
+.stage-frame .tl{top:0;left:0;border-right:0;border-bottom:0;}
+.stage-frame .tr{top:0;right:0;border-left:0;border-bottom:0;}
+.stage-frame .bl{bottom:0;left:0;border-right:0;border-top:0;}
+.stage-frame .br{bottom:0;right:0;border-left:0;border-top:0;}
 .showcase-track::-webkit-scrollbar{display:none;}
 .showcase-card{
   position:relative;overflow:hidden;flex:0 0 min(340px,78vw);
+  display:flex;flex-direction:column;
   background:var(--glass-fill-dense);
   backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
   border:1px solid var(--glass-border);border-radius:var(--radius);
@@ -699,8 +778,23 @@ svg{display:block;}
 }
 .showcase-card h3{font-size:20px;margin-bottom:10px;position:relative;z-index:1;}
 .showcase-card p{color:var(--text-mid);font-size:14.5px;position:relative;z-index:1;}
+/* pushed to the card's bottom edge so cards of differing copy length still align */
+.showcase-card-spec{
+  position:relative;z-index:1;margin-top:auto;padding-top:18px;
+  display:grid;gap:8px;list-style:none;
+}
+.showcase-card-spec li{
+  display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:start;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.03em;
+  color:var(--text-dim);line-height:1.45;
+}
+.showcase-card-spec li::before{
+  content:"";width:5px;height:5px;margin-top:5px;border-radius:50%;
+  background:var(--accent-cyan);box-shadow:0 0 7px rgba(var(--accent-cyan-rgb),.7);
+}
+.showcase-card:hover .showcase-card-spec li{color:var(--text-mid);}
 
-.showcase-progress{display:none;justify-content:center;gap:8px;padding:0 0 8px;}
+.showcase-progress{display:flex;justify-content:center;gap:8px;padding:0;}
 .showcase-dot{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s ease, transform .3s ease, box-shadow .3s ease;}
 .showcase-dot.active{background:var(--accent-magenta);transform:scale(1.5);box-shadow:0 0 10px var(--accent-magenta);}
 
@@ -709,8 +803,13 @@ svg{display:block;}
    horizontal travel distance itself is computed dynamically in script.js from the
    track's actual scrollWidth, but this wrapper height is not; re-tune it if the
    card count changes materially, or the scroll will feel too fast/too slow */
-.showcase-wrap.pin-mode{height:320vh;}
-.showcase-wrap.pin-mode .showcase-sticky{position:sticky;top:0;height:100vh;overflow:hidden;}
+.showcase-wrap.pin-mode{height:300vh;}
+.showcase-wrap.pin-mode .showcase-sticky{
+  position:sticky;top:0;height:100vh;overflow:hidden;
+  /* the stage is a centred head/track/rail stack; padding keeps it off the viewport
+     edges so the corner brackets read as a frame rather than as clipping */
+  padding:clamp(72px,9vh,108px) 0 clamp(28px,4vh,48px);
+}
 .showcase-wrap.pin-mode .showcase-track{
   overflow:visible;scroll-snap-type:none;
   /* capped — uncapped this grows to 680px/side at 2560px width alone, leaving huge
@@ -718,12 +817,29 @@ svg{display:block;}
   padding:8px min(320px, max(28px,calc(50vw - 600px))) 0;
   will-change:transform;
 }
-.showcase-wrap.pin-mode .showcase-card{flex:0 0 min(400px,68vw);padding:40px 34px;}
-.showcase-wrap.pin-mode .showcase-progress{display:flex;position:absolute;bottom:64px;left:0;right:0;}
+.showcase-wrap.pin-mode .showcase-card{
+  flex:0 0 min(400px,68vw);padding:34px 32px;
+  /* scales with viewport height so tall windows don't reopen the dead band the
+     stage layout just closed; capped so the card never outgrows its content */
+  min-height:clamp(360px,46vh,560px);
+}
+/* In pin-mode the stage fills the pinned viewport and pushes the heading to the top
+   edge and the rail to the bottom edge. Centring the three rows as one clump instead
+   left ~550px above and ~490px below them on tall windows; anchoring them to the edges
+   means the slack lands around the cards, inside a frame, and reads as a composed
+   stage rather than as the section having run out of content. */
+.showcase-wrap.pin-mode .showcase-sticky{align-content:stretch;}
+.showcase-wrap.pin-mode .stage-inner{
+  height:100%;grid-template-rows:auto 1fr auto;align-content:stretch;
+}
+.showcase-wrap.pin-mode .showcase-track{align-self:center;}
+.showcase-wrap.pin-mode .stage-frame{
+  inset:calc(-1 * clamp(16px,2vh,30px)) clamp(20px,2.4vw,44px);
+}
 /* the side-padding cap above means less horizontal travel is needed to reveal all
-   cards on very wide screens, so the fixed scroll runway (320vh, tuned for narrower
+   cards on very wide screens, so the fixed scroll runway (300vh, tuned for narrower
    desktops) is shortened to match rather than forcing a long scroll for little payoff */
-@media (min-width:1800px){.showcase-wrap.pin-mode{height:230vh;}}
+@media (min-width:1800px){.showcase-wrap.pin-mode{height:220vh;}}
 @media (prefers-reduced-motion:reduce){.showcase-card,.showcase-card-icon{animation:none;}.showcase-card::after{animation:none;}}
 
 /* ---------- why ---------- */
@@ -996,6 +1112,12 @@ svg{display:block;}
 @media (max-width:1024px){
   .hero-inner{grid-template-columns:1fr;}
   .hero-panel{max-width:420px;}
+  /* below the pin-mode threshold the stage is plain document flow, so the head
+     stacks and the rail's scroll hint stops being true (the track swipes instead) */
+  .stage-head{grid-template-columns:1fr;gap:22px;align-items:start;}
+  .stage-head-copy h2{max-width:18ch;}
+  .showcase-sticky{gap:26px;}
+  .rail-hint{display:none;}
   .why-grid{grid-template-columns:1fr;}
   .case-grid{grid-template-columns:1fr 1fr;}
   .notes-grid{grid-template-columns:1fr 1fr;}

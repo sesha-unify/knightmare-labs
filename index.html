@@ -183,16 +183,32 @@
 
   <!-- ===== SERVICES ===== -->
   <section class="section services-section" id="lab" aria-labelledby="lab-heading">
-    <div class="wrap">
-      <div class="section-head reveal-on-scroll">
-        <p class="kicker">01 — Inside the Lab</p>
-        <h2 id="lab-heading" class="reveal-wipe" data-text="Connected growth systems, engineered around your business." aria-label="Connected growth systems, engineered around your business.">Connected growth systems, engineered around your business.</h2>
-        <p class="section-lede">Built around your goals, your customers, your industry and your market — not a template pulled off the shelf.</p>
-      </div>
-    </div>
-
     <div class="showcase-wrap" id="showcaseWrap">
       <div class="showcase-sticky">
+       <div class="stage-inner">
+        <span class="stage-frame" aria-hidden="true">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        </span>
+
+        <!-- the heading lives INSIDE the pinned stage so it travels with the cards
+             instead of scrolling away and leaving the sticky viewport half empty -->
+        <!-- .reveal-on-scroll is required, not decorative: the .reveal-wipe h2 inside is
+             clip-path-hidden and is only un-clipped by an ancestor carrying .in-view -->
+        <div class="wrap stage-head reveal-on-scroll">
+          <div class="stage-head-copy">
+            <p class="kicker">01 — Inside the Lab</p>
+            <h2 id="lab-heading" class="reveal-wipe" data-text="Connected growth systems, engineered around your business." aria-label="Connected growth systems, engineered around your business.">Connected growth systems, engineered around your business.</h2>
+          </div>
+          <div class="stage-head-meta">
+            <p class="section-lede">Built around your goals, your customers, your industry and your market — not a template pulled off the shelf.</p>
+            <dl class="stage-spec">
+              <div><dt>Disciplines</dt><dd>06</dd></div>
+              <div><dt>Deploy</dt><dd>2–6 wks</dd></div>
+              <div><dt>Model</dt><dd>Retained</dd></div>
+            </dl>
+          </div>
+        </div>
+
         <div class="showcase-track" id="showcaseTrack" tabindex="0" role="region" aria-label="Services">
           <article class="showcase-card" id="systems">
             <span class="showcase-card-index">01</span>
@@ -200,6 +216,11 @@
             <span class="showcase-card-tag">Paid Search</span>
             <h3>Google Ads Engineering</h3>
             <p>Search intent mapping, conversion architecture and bidding systems engineered for measurable scale.</p>
+            <ul class="showcase-card-spec">
+              <li>Intent-tiered campaign architecture</li>
+              <li>Offline conversion imports</li>
+              <li>Bid strategy testing loops</li>
+            </ul>
           </article>
 
           <article class="showcase-card">
@@ -208,6 +229,11 @@
             <span class="showcase-card-tag">Paid Social</span>
             <h3>Meta Ads Engineering</h3>
             <p>Creative testing frameworks, audience hypotheses and offer angles refined through controlled iteration.</p>
+            <ul class="showcase-card-spec">
+              <li>Hook / angle / offer test matrix</li>
+              <li>Server-side CAPI events</li>
+              <li>Creative fatigue monitoring</li>
+            </ul>
           </article>
 
           <article class="showcase-card">
@@ -216,6 +242,11 @@
             <span class="showcase-card-tag">Conversion</span>
             <h3>Web Experiences</h3>
             <p>Premium conversion environments designed like software, measured like experiments, refined like products.</p>
+            <ul class="showcase-card-spec">
+              <li>Landing systems, not one-off pages</li>
+              <li>Core Web Vitals budgets</li>
+              <li>Continuous A/B infrastructure</li>
+            </ul>
           </article>
 
           <article class="showcase-card">
@@ -224,6 +255,11 @@
             <span class="showcase-card-tag">Organic</span>
             <h3>SEO Systems</h3>
             <p>Technical search architecture, content intelligence and compounding organic visibility systems.</p>
+            <ul class="showcase-card-spec">
+              <li>Crawl &amp; index health baselines</li>
+              <li>Priority topic clusters</li>
+              <li>Entity and schema coverage</li>
+            </ul>
           </article>
 
           <article class="showcase-card">
@@ -232,6 +268,11 @@
             <span class="showcase-card-tag">Intelligence</span>
             <h3>Analytics &amp; Tracking</h3>
             <p>Clean events, attribution maps and dashboards that make the next growth decision obvious.</p>
+            <ul class="showcase-card-spec">
+              <li>Server-side tagging</li>
+              <li>Multi-touch attribution models</li>
+              <li>Decision-grade dashboards</li>
+            </ul>
           </article>
 
           <article class="showcase-card">
@@ -240,11 +281,22 @@
             <span class="showcase-card-tag">Automation</span>
             <h3>AI Automation</h3>
             <p>Operational workflows, research agents and automation systems that increase speed without losing control.</p>
+            <ul class="showcase-card-spec">
+              <li>Research &amp; reporting agents</li>
+              <li>Automated QA checkpoints</li>
+              <li>Human-in-the-loop approvals</li>
+            </ul>
           </article>
         </div>
+
+        <div class="wrap stage-rail">
+          <span class="rail-count"><b id="showcaseIndex">01</b><i>/</i>06</span>
+          <div class="showcase-progress" id="showcaseProgress" aria-hidden="true"></div>
+          <!-- dots above are generated in script.js from the actual card count, not hand-typed here -->
+          <span class="rail-hint" id="showcaseHint">Scroll to traverse</span>
+        </div>
+       </div>
       </div>
-      <div class="showcase-progress" id="showcaseProgress" aria-hidden="true"></div>
-      <!-- dots above are generated in script.js from the actual card count, not hand-typed here -->
     </div>
   </section>
 

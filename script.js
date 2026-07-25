@@ -296,6 +296,7 @@
   const showcaseTrack = document.getElementById("showcaseTrack");
   const showcaseSticky = showcaseWrap ? showcaseWrap.querySelector(".showcase-sticky") : null;
   const showcaseProgress = document.getElementById("showcaseProgress");
+  const showcaseIndex = document.getElementById("showcaseIndex");
   // generate one dot per actual card instead of trusting a hand-typed count in the HTML,
   // so the two can never drift apart if cards are added/removed later
   let showcaseDots = [];
@@ -335,6 +336,8 @@
     if (showcaseDots.length) {
       const activeDot = Math.min(showcaseDots.length - 1, Math.floor(progress * showcaseDots.length));
       showcaseDots.forEach((d, i) => d.classList.toggle("active", i === activeDot));
+      // the rail counter reads as a 1-based card number, padded to match the "/06" total
+      if (showcaseIndex) showcaseIndex.textContent = String(activeDot + 1).padStart(2, "0");
     }
   }
 
