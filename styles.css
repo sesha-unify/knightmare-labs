@@ -490,6 +490,8 @@ svg{display:block;}
   box-shadow:0 0 8px var(--accent-cyan), 0 0 16px rgba(var(--accent-cyan-rgb),.6);
   animation:coreBreathe 2.2s ease-in-out infinite alternate;
 }
+/* guard lives here now — it previously rode along with the deleted .brand-mark .corner rule */
+@media (prefers-reduced-motion:reduce){.power-core-dot{animation:none;}}
 
 /* ---------- iridescent animated border ring keyframe (used by ::after on cards/panels) ---------- */
 @keyframes iriFlow{
@@ -554,17 +556,12 @@ svg{display:block;}
   transition:width .35s ease, height .35s ease;
 }
 .brand-mark.sm{width:26px;height:26px;}
-.brand-mark .corner{position:absolute;width:7px;height:7px;border:1.4px solid var(--accent-line);}
-.brand-mark .tl{top:0;left:0;border-right:none;border-bottom:none;animation:cornerPulse 3.2s ease-in-out infinite;}
-.brand-mark .tr{top:0;right:0;border-left:none;border-bottom:none;animation:cornerPulse 3.2s ease-in-out infinite .3s;}
-.brand-mark .bl{bottom:0;left:0;border-right:none;border-top:none;animation:cornerPulse 3.2s ease-in-out infinite .6s;}
-.brand-mark .br{bottom:0;right:0;border-left:none;border-top:none;animation:cornerPulse 3.2s ease-in-out infinite .9s;}
-@keyframes cornerPulse{
-  0%,70%,100%{border-color:var(--accent-line);}
-  85%{border-color:var(--accent-cyan);}
-}
-@media (prefers-reduced-motion:reduce){.brand-mark .corner{animation:none;}.power-core-dot{animation:none;}}
-.brand-mark-img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:1;}
+/* The corner-bracket frame that used to sit here belonged to the previous identity.
+   The brand mark carries its own shield silhouette, so the brackets just read as a
+   box drawn around the logo at 24px. Removed along with their cornerPulse keyframe. */
+/* object-fit:contain, not cover, and no radius: the mark is 284x256, so a circular
+   crop was clipping the shield's left and right edges. */
+.brand-mark-img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;}
 .brand-word{
   font-family:var(--font-mono);font-size:14.5px;letter-spacing:0.02em;color:var(--text-hi);
 }
@@ -607,20 +604,23 @@ svg{display:block;}
 .btn:hover svg{transform:translateX(3px);}
 .btn-primary{
   overflow:hidden;
-  background:linear-gradient(135deg, rgba(var(--accent-violet-rgb),0.55), rgba(var(--accent-magenta-rgb),0.35));
-  backdrop-filter:blur(10px) saturate(200%);-webkit-backdrop-filter:blur(10px) saturate(200%);
-  color:#0a0212;
-  border:1px solid rgba(255,255,255,0.28);
+  /* Solid brand blue rather than the old translucent violet->purple wash, which
+     read as muted purple once the palette moved to a blue-primary brand. The
+     second stop is the same hue darkened, so the button keeps depth without
+     introducing a second colour. White on #3f66ed measures 4.98:1 (AA). */
+  background:linear-gradient(135deg, var(--accent-violet), color-mix(in srgb, var(--accent-violet) 72%, #000));
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -5px 10px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -5px 10px rgba(0,0,0,.22),
     0 10px 24px rgba(var(--accent-violet-rgb),.4),
     0 2px 4px var(--shadow-contact);
 }
-.btn-primary span,.btn-primary svg{color:#100821;filter:none;}
+.btn-primary span,.btn-primary svg{color:#fff;filter:none;}
 .btn-primary::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(135deg, rgba(255,255,255,.45) 0%, transparent 42%);
+  background:linear-gradient(135deg, rgba(255,255,255,.22) 0%, transparent 46%);
 }
 .btn-primary::after{
   content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;pointer-events:none;
@@ -632,7 +632,7 @@ svg{display:block;}
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.4),
     inset 0 -5px 10px rgba(0,0,0,.2),
-    0 16px 36px rgba(var(--accent-magenta-rgb),.45),
+    0 16px 36px rgba(var(--accent-violet-rgb),.5),
     0 4px 8px var(--shadow-contact);
   transform:translateY(-2px);
 }
