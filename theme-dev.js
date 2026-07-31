@@ -8,6 +8,7 @@
   if (!isLocalHost && !params.has("theme-dev")) return;
 
   const THEMES = [
+    { id: "brand", label: "Brand", swatch: "#3f66ed" },
     { id: "signal", label: "Signal", swatch: "#8b5cf6" },
     { id: "ultramarine", label: "Ultramarine", swatch: "#4361ff" },
     { id: "indigo", label: "Indigo", swatch: "#9333ea" },

@@ -13,7 +13,38 @@
    "signal" is the shipped default; the rest are dev-mode-only
    alternates wired up by theme-dev.js (never shown to visitors).
    ============================================================ */
+/* ---- BRAND (shipped default) ------------------------------------------------
+   Sourced from the Knightmare Labs brand sheet: #0A0C0B / #1A1A1A / #2E2E2E
+   neutrals, #3F66ED primary blue, #600090 secondary purple, #C5C7CE, #FFFFFF.
+
+   Two deliberate deviations, both forced by contrast against a near-black base:
+   - #600090 measures ~1.9:1 on --bg-base, far below the 4.5:1 AA floor, so it is
+     mapped to --accent-indigo and used only in decorative gradients/glows. Any
+     purple that carries TEXT uses --accent-magenta, a lighter tint of the same
+     hue (~5:1).
+   - The sheet has no warm colour, so the old gold accent maps to the brand's
+     #C5C7CE neutral rather than inventing an off-brand hue.                     */
 :root,
+[data-theme="brand"]{
+  --bg-base:#0a0c0b;         --bg-base-rgb:10,12,11;
+  --bg-layer-1:#1a1a1a;      --bg-layer-1-rgb:26,26,26;
+  --bg-layer-2:#2e2e2e;      --bg-layer-2-rgb:46,46,46;
+  --bg-layer-3:#0e1424;
+  --panel-glass-rgb:26,26,26;
+
+  --accent-violet:#3f66ed;   --accent-violet-rgb:63,102,237;   /* brand primary */
+  --accent-magenta:#a964e0;  --accent-magenta-rgb:169,100,224; /* legible purple tint, 5.2:1 */
+  --accent-cyan:#6e9bff;     --accent-cyan-rgb:110,155,255;    /* light blue, ~6.9:1 */
+  --accent-gold:#c5c7ce;     --accent-gold-rgb:197,199,206;    /* brand neutral */
+  --accent-indigo:#600090;   --accent-indigo-rgb:96,0,144;     /* brand purple, decorative only */
+  --accent-legacy:#6e9bff;   --accent-legacy-rgb:110,155,255;
+  --accent-line-rgb:197,199,206;
+
+  --text-hi:#ffffff;
+  --text-mid:#c5c7ce;
+  --text-dim:#8e9199; /* ~5.4:1 against --bg-base */
+}
+
 [data-theme="signal"]{
   --bg-base:#08050f;         --bg-base-rgb:8,5,15;
   --bg-layer-1:#150a28;      --bg-layer-1-rgb:21,10,40;
@@ -120,9 +151,12 @@
   --line-soft:rgba(var(--accent-line-rgb),0.09);
   --warn:var(--accent-gold);
 
-  --font-display:'Fraunces', 'Iowan Old Style', serif;
-  --font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Poppins throughout, per the brand sheet. The old mono role is kept as a role
+     (uppercase + wide tracking) rather than a separate face, so the technical-label
+     texture survives the switch to a single-typeface system. */
+  --font-display:'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --wrap:1180px;
   --radius:20px;
@@ -282,7 +316,9 @@ svg{display:block;}
   letter-spacing:0.14em;
 }
 .kicker{
-  color:var(--accent-violet);
+  /* core brand blue is 4.05:1 on --bg-base: fine for large text, short of the
+     4.5:1 AA floor at this 12.5px size, so labels use the lighter blue token */
+  color:var(--accent-cyan);
   font-size:12.5px;
   margin-bottom:14px;
   text-shadow:0 0 12px rgba(var(--accent-violet-rgb),0.35);
@@ -387,7 +423,7 @@ svg{display:block;}
   display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:baseline;
   padding:11px 0;border-bottom:1px solid var(--line-soft);
 }
-.entry-date{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;color:var(--accent-violet);}
+.entry-date{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;color:var(--accent-cyan);}
 .entry-t{font-size:14px;color:var(--text-mid);}
 
 /* ---------- gradient text ---------- */
@@ -1064,7 +1100,7 @@ svg{display:block;}
 .case-card > *{position:relative;z-index:1;}
 .case-tag{font-size:10.5px;color:var(--accent-gold);margin-bottom:14px;text-shadow:0 0 8px rgba(var(--accent-gold-rgb),.4);}
 .case-card h3{font-size:20px;margin-bottom:18px;}
-.case-label{font-size:10.5px;color:var(--accent-violet);margin-top:14px;}
+.case-label{font-size:10.5px;color:var(--accent-cyan);margin-top:14px;}
 .case-text{color:var(--text-mid);font-size:14px;margin-top:6px;}
 .case-result{
   margin-top:22px;padding-top:18px;border-top:1px solid var(--glass-border);
@@ -1146,6 +1182,11 @@ svg{display:block;}
 .philosophy h2 em{font-style:italic;}
 /* one wipe per visual line — replaces the old <br> */
 .wipe-line{display:block;}
+/* brand-sheet tagline */
+.brand-tagline{
+  font-size:11px;text-transform:uppercase;letter-spacing:0.15em;
+  color:var(--accent-cyan);margin:14px 0 10px;
+}
 .philosophy .section-lede{margin:22px 0 0;max-width:52ch;}
 /* now a vertical stack beside the copy rather than a 4-across strip under it */
 .tenets{display:grid;gap:1px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:var(--radius-sm);overflow:hidden;text-align:left;}
