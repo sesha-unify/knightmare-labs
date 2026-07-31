@@ -5,11 +5,15 @@
 # ---- HTTPS + canonical host ----
 # Force https:// and the www subdomain that CNAME/DNS is set up for, so the
 # same content is never served (and never indexed) under multiple URLs.
-RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-RewriteCond %{HTTP_HOST} ^knightmarelabs\.com$ [NC]
-RewriteRule ^ https://www.knightmarelabs.com%{REQUEST_URI} [L,R=301]
+# Guarded: an unguarded `RewriteEngine On` is a fatal 500 on any host without
+# mod_rewrite, which would take the whole site down rather than degrade.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^knightmarelabs\.com$ [NC]
+  RewriteRule ^ https://www.knightmarelabs.com%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # ---- custom error page ----
 ErrorDocument 404 /404.html
