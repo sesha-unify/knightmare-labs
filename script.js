@@ -346,6 +346,41 @@
   const timelineEl = document.getElementById("timeline");
   const timelinePlayhead = document.getElementById("timelinePlayhead");
 
+  // The rail spans first-node-centre to last-node-centre. Measured from the real nodes
+  // rather than hardcoded, so it stays correct when the phase rows reflow (the meta
+  // column stacks under 820px, which changes every item's height). Recomputed on
+  // resize only — node geometry cannot change from scrolling alone.
+  let railLen = 0;
+  function measureTimelineRail() {
+    if (!timelineEl) return;
+    const nodes = timelineEl.querySelectorAll(".timeline-node");
+    if (nodes.length < 2) return;
+    // offsetTop, NOT getBoundingClientRect: .timeline-item carries an entrance
+    // transform (translateY + rotateX) until it scrolls into view, and rects include
+    // transforms — measuring through one put the rail ~28px below the first node.
+    // offsetTop is layout-only, so it is correct whether or not the reveal has run.
+    const offsetWithin = (el, ancestor) => {
+      let y = 0;
+      for (let n = el; n && n !== ancestor; n = n.offsetParent) y += n.offsetTop;
+      return y;
+    };
+    const centreOf = (el) => offsetWithin(el, timelineEl) + el.offsetHeight / 2;
+    const top = centreOf(nodes[0]);
+    railLen = centreOf(nodes[nodes.length - 1]) - top;
+    timelineEl.style.setProperty("--rail-top", top + "px");
+    timelineEl.style.setProperty("--rail-len", railLen + "px");
+  }
+  measureTimelineRail();
+  // A ResizeObserver is the only reliable trigger here: the rail band shifts whenever
+  // the phase rows reflow, and the causes are not all observable events — the webfont
+  // swap, the meta column stacking under 820px, and text rewrapping each change item
+  // heights at moments no single load/resize hook catches. Measuring on fonts.ready
+  // alone left the rail 31px short at 780px. Setting the two custom properties only
+  // affects absolutely-positioned pseudo-elements, so this cannot feed back into itself.
+  if (window.ResizeObserver && timelineEl) {
+    new ResizeObserver(() => measureTimelineRail()).observe(timelineEl);
+  }
+
   function updateTimelineScrub() {
     if (!timelineWrap || !timelineEl || !timelinePlayhead || reduceMotion) return;
     const rect = timelineWrap.getBoundingClientRect();
@@ -355,8 +390,7 @@
     const endY = vh * 0.3;
     const progress = clamp((startY - rect.top) / (startY - endY), 0, 1);
     timelineEl.style.setProperty("--fill", progress.toFixed(4));
-    const lineHeight = timelineEl.offsetHeight - 16;
-    timelinePlayhead.style.setProperty("--playhead-y", (progress * lineHeight) + "px");
+    timelinePlayhead.style.setProperty("--playhead-y", (progress * railLen) + "px");
     timelinePlayhead.style.opacity = progress > 0 ? "1" : "0";
   }
 
@@ -412,7 +446,9 @@
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => { refreshPinMode(); onScroll(); }, { passive: true });
+  window.addEventListener("resize", () => { refreshPinMode(); measureTimelineRail(); onScroll(); }, { passive: true });
+  // re-measure once webfonts land: Poppins swapping in changes every phase row's height
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureTimelineRail);
   onScroll();
 
   /* ---- ambient particle field + glowing cursor trail (desktop, skipped under reduced motion / small screens) ---- */

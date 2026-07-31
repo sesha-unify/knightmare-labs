@@ -997,13 +997,26 @@ svg{display:block;}
 /* was max-width:760px, which left ~360px of the row empty to the right of every phase */
 .timeline-wrap{position:relative;}
 .timeline{position:relative;}
+/* Rail and fill both sit on .timeline and are clamped to the node band via
+   --rail-top/--rail-len, measured from the real first and last node centres in
+   script.js. Previously the bar ran the full list height: it started 8px down while
+   the first node's centre is at 24px, and ran past the last node into that item's
+   body copy — the overshoot at both ends is what read as unfinished.
+
+   They must live here rather than as per-item segments: .timeline-item carries a
+   reveal transform, which creates a stacking context and traps .timeline-node's
+   z-index inside it. Anything drawn per-item therefore cannot be layered between the
+   rail and the nodes. Keeping both on the parent gives one clean order —
+   rail/fill (0) < items and their opaque nodes (1) < playhead (2). */
 .timeline::before{
-  content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;
-  background:linear-gradient(var(--glass-border), var(--glass-border) 70%, transparent);
+  content:"";position:absolute;left:23px;width:2px;
+  top:var(--rail-top,24px);height:var(--rail-len,calc(100% - 96px));
+  background:var(--glass-border);
   border-radius:2px;
 }
 .timeline::after{
-  content:"";position:absolute;left:23px;top:8px;width:2px;height:calc(100% - 16px);
+  content:"";position:absolute;left:23px;width:2px;
+  top:var(--rail-top,24px);height:var(--rail-len,0px);
   background:linear-gradient(var(--accent-violet), var(--accent-magenta), var(--accent-cyan), var(--accent-gold));
   background-size:100% 300%;
   transform:scaleY(var(--fill,0));transform-origin:top;border-radius:2px;
@@ -1012,7 +1025,7 @@ svg{display:block;}
 }
 @keyframes timelineFlow{0%{background-position:0 0%;}100%{background-position:0 300%;}}
 .timeline-playhead{
-  position:absolute;left:23px;top:8px;width:16px;height:16px;margin-left:-8px;margin-top:-8px;
+  position:absolute;left:23px;top:var(--rail-top,24px);width:16px;height:16px;margin-left:-8px;margin-top:-8px;
   border-radius:50%;
   background:radial-gradient(circle at 35% 30%, #fff 0%, var(--accent-magenta) 24%, #3a0a2e 58%, transparent 76%);
   box-shadow:0 0 14px var(--accent-magenta), 0 0 30px rgba(var(--accent-magenta-rgb),.5);
@@ -1029,6 +1042,8 @@ svg{display:block;}
      viewport and stays beside the copy at every width instead of being flung right */
   display:grid;grid-template-columns:48px minmax(0,1.5fr) minmax(0,1fr);
   column-gap:28px;row-gap:0;padding-bottom:34px;position:relative;align-items:start;
+  /* lifts the item — and so its opaque node — above the rail and fill on .timeline */
+  z-index:1;
 }
 /* the third column turns the old empty right-hand strip into the phase's actual
    duration and deliverable */
@@ -1058,7 +1073,12 @@ svg{display:block;}
 .timeline-item:last-child{padding-bottom:0;}
 .timeline-node{
   width:48px;height:48px;border-radius:50%;
-  background:var(--glass-fill-dense);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  /* Opaque, NOT the 0.55-alpha glass fill it used to carry: at 55% the rail and the
+     progress fill were plainly visible straight through the circle and across the
+     phase number. The glass tint is kept as a layer over an opaque --bg-base backing,
+     so the rail now reads as passing behind the node. backdrop-filter is dropped with
+     it — there is nothing left to see through, so it was pure cost. */
+  background:linear-gradient(var(--glass-fill-dense), var(--glass-fill-dense)), var(--bg-base);
   border:1px solid var(--glass-border);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-mono);font-size:14px;color:var(--text-mid);
